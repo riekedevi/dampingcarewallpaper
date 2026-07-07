@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Download, FileImage, FileType, Loader2 } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FileImage, FileType, Loader2, Eye, X, Check } from 'lucide-react';
 import type { Editor } from '../useEditor';
 import { exportCanvas, type ExportFormat, type ExportSize, type PdfOrientation } from '../export';
 
@@ -14,6 +14,32 @@ export function ExportPanel({ canvasRef, fileName, setFileName }: {
   const [size, setSize] = useState<ExportSize>('2k');
   const [orientation, setOrientation] = useState<PdfOrientation>('portrait');
   const [exporting, setExporting] = useState(false);
+  const [previewing, setPreviewing] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [generatingPreview, setGeneratingPreview] = useState(false);
+  const previewRef = useRef<HTMLImageElement>(null);
+
+  const generatePreview = async () => {
+    if (!canvasRef.current) return;
+    setGeneratingPreview(true);
+    try {
+      const { default: html2canvas } = await import('html2canvas');
+      const canvas = await html2canvas(canvasRef.current, {
+        scale: 1.5,
+        useCORS: true,
+        backgroundColor: format === 'png-transparent' ? null : '#FFFFFF',
+        logging: false,
+        width: canvasRef.current.offsetWidth,
+        height: canvasRef.current.offsetHeight,
+      });
+      setPreviewUrl(canvas.toDataURL(format === 'jpg-hd' || format === 'pdf-hd' ? 'image/jpeg' : 'image/png', 0.9));
+      setPreviewing(true);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setGeneratingPreview(false);
+    }
+  };
 
   const handleExport = async () => {
     if (!canvasRef.current) return;
@@ -24,6 +50,7 @@ export function ExportPanel({ canvasRef, fileName, setFileName }: {
       console.error(e);
     } finally {
       setExporting(false);
+      setPreviewing(false);
     }
   };
 
@@ -106,18 +133,82 @@ export function ExportPanel({ canvasRef, fileName, setFileName }: {
 
       <motion.button
         whileTap={{ scale: 0.97 }}
-        onClick={handleExport}
-        disabled={exporting}
-        className="w-full py-4 rounded-2xl bg-gradient-to-r from-damping-primary to-[#FF8AC0] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg disabled:opacity-60"
+        onClick={generatePreview}
+        disabled={generatingPreview}
+        className="w-full py-3.5 rounded-2xl bg-white/80 border border-damping-primary/30 text-damping-primary font-semibold text-sm flex items-center justify-center gap-2 shadow-sm disabled:opacity-60"
       >
-        {exporting ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}
-        {exporting ? 'Mengekspor...' : 'Unduh Wallpaper'}
+        {generatingPreview ? <Loader2 size={18} className="animate-spin" /> : <Eye size={18} />}
+        {generatingPreview ? 'Membuat Preview...' : 'Preview Hasil'}
       </motion.button>
 
       <div className="text-[10px] text-gray-400 text-center">
         PNG/JPG: resolusi tinggi untuk wallpaper & cetak<br />
         PDF: ukuran A4 {orientation === 'portrait' ? 'Portrait' : 'Landscape'}
       </div>
+
+      <AnimatePresence>
+        {previewing && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+            onClick={() => setPreviewing(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              className="bg-white rounded-3xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-hidden flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100">
+                <h3 className="text-sm font-bold text-[#3D2C5E]">Preview Hasil Download</h3>
+                <button
+                  onClick={() => setPreviewing(false)}
+                  className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto p-4 bg-gray-50 flex items-center justify-center min-h-[300px]">
+                {previewUrl && (
+                  <img
+                    ref={previewRef}
+                    src={previewUrl}
+                    alt="Preview"
+                    className="max-w-full max-h-[50vh] rounded-xl shadow-lg"
+                  />
+                )}
+              </div>
+              <div className="px-5 py-4 border-t border-gray-100 space-y-3">
+                <div className="flex items-center justify-between text-xs text-gray-500">
+                  <span>Format: <strong className="text-[#3D2C5E]">{format.toUpperCase()}</strong></span>
+                  <span>Ukuran: <strong className="text-[#3D2C5E]">{size === 'original' ? 'HD' : size.toUpperCase()}</strong></span>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setPreviewing(false)}
+                    className="flex-1 py-3 rounded-2xl bg-gray-100 text-gray-600 font-medium text-sm hover:bg-gray-200 transition-colors"
+                  >
+                    Edit Lagi
+                  </button>
+                  <motion.button
+                    whileTap={{ scale: 0.97 }}
+                    onClick={handleExport}
+                    disabled={exporting}
+                    className="flex-1 py-3 rounded-2xl bg-gradient-to-r from-damping-primary to-[#FF8AC0] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg disabled:opacity-60"
+                  >
+                    {exporting ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
+                    {exporting ? 'Mengunduh...' : 'Unduh Sekarang'}
+                  </motion.button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

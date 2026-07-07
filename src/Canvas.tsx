@@ -72,14 +72,19 @@ export function Canvas({ editor, canvasRef }: Props) {
         style={{
           width: canvasWidth * zoom,
           height: canvasHeight * zoom,
-          ...parseBg(bg.css),
         }}
         onPointerDown={() => setSelectedId(null)}
       >
         <div
           ref={canvasRef}
           className="absolute top-0 left-0"
-          style={{ width: canvasWidth, height: canvasHeight, transform: `scale(${zoom})`, transformOrigin: 'top left' }}
+          style={{
+            width: canvasWidth,
+            height: canvasHeight,
+            transform: `scale(${zoom})`,
+            transformOrigin: 'top left',
+            ...parseBg(bg.css),
+          }}
         >
           {layers.sort((a, b) => a.zIndex - b.zIndex).map((layer) => (
             !layer.hidden && (
