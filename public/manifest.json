@@ -1,0 +1,24 @@
+{
+  "name": "Dampingcare Wallpaper Generator",
+  "short_name": "Dampingcare",
+  "description": "Buat wallpaper pengingat kesehatan yang cantik, praktis, dan personal.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E4E4FF",
+  "theme_color": "#FB5EA8",
+  "icons": [
+    {
+      "src": "/assets/logo/cropped_circle_image_(1).webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/logo/cropped_circle_image_(1).webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
