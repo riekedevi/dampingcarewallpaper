@@ -94,6 +94,19 @@ export interface StickerDef {
   category: string;
 }
 
+export type FormFieldType = 'text' | 'time' | 'date' | 'select' | 'textarea' | 'number';
+
+export interface FormField {
+  key: string;
+  label: string;
+  type: FormFieldType;
+  placeholder?: string;
+  options?: string[];
+  layerIndex: number;
+  prefix?: string;
+  suffix?: string;
+}
+
 export interface TemplateDef {
   id: string;
   name: string;
@@ -104,6 +117,7 @@ export interface TemplateDef {
   layers: Omit<Layer, 'id' | 'zIndex'>[];
   width: number;
   height: number;
+  formFields?: FormField[];
 }
 
 export interface CategoryDef {

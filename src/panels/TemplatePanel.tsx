@@ -5,7 +5,7 @@ import { TEMPLATE_CATEGORIES } from '../data/categories';
 import type { Editor } from '../useEditor';
 import type { TemplateDef } from '../types';
 
-export function TemplatePanel({ editor }: { editor: Editor }) {
+export function TemplatePanel({ editor, onApplied }: { editor: Editor; onApplied?: () => void }) {
   const [activeCat, setActiveCat] = useState('all');
   const [search, setSearch] = useState('');
 
@@ -18,6 +18,7 @@ export function TemplatePanel({ editor }: { editor: Editor }) {
 
   const apply = (tpl: TemplateDef) => {
     editor.loadTemplate(tpl.layers, tpl.backgroundId);
+    if (tpl.formFields && tpl.formFields.length > 0 && onApplied) onApplied();
   };
 
   return (

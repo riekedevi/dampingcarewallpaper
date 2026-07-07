@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  LayoutGrid, Image, Type, Sticker, Layers, Settings, Download,
+  LayoutGrid, FileText, Image, Type, Sticker, Layers, Settings, Download,
   Undo2, Redo2, ZoomIn, ZoomOut, Magnet, Trash2, ListChecks, Square,
   X, Sparkles,
 } from 'lucide-react';
@@ -14,11 +14,13 @@ import { StickerPanel } from './panels/StickerPanel';
 import { LayerPanel } from './panels/LayerPanel';
 import { PropertiesPanel } from './panels/PropertiesPanel';
 import { ExportPanel } from './panels/ExportPanel';
+import { FormPanel } from './panels/FormPanel';
 
-type Tab = 'template' | 'background' | 'font' | 'sticker' | 'layer' | 'properties' | 'export';
+type Tab = 'template' | 'form' | 'background' | 'font' | 'sticker' | 'layer' | 'properties' | 'export';
 
 const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
   { id: 'template', label: 'Template', icon: <LayoutGrid size={20} /> },
+  { id: 'form', label: 'Form', icon: <FileText size={20} /> },
   { id: 'background', label: 'Background', icon: <Image size={20} /> },
   { id: 'font', label: 'Font', icon: <Type size={20} /> },
   { id: 'sticker', label: 'Sticker', icon: <Sticker size={20} /> },
@@ -121,7 +123,8 @@ function App() {
                 </button>
               </div>
               <div className="flex-1 overflow-hidden">
-                {activeTab === 'template' && <TemplatePanel editor={editor} />}
+                {activeTab === 'template' && <TemplatePanel editor={editor} onApplied={() => setActiveTab('form')} />}
+                {activeTab === 'form' && <FormPanel editor={editor} />}
                 {activeTab === 'background' && <BackgroundPanel editor={editor} />}
                 {activeTab === 'font' && <FontPanel editor={editor} />}
                 {activeTab === 'sticker' && <StickerPanel editor={editor} />}

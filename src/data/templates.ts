@@ -106,6 +106,16 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: '💊 Antibiotik · Obat Rutin', x: 40, y: 480, fontSize: 14, fontWeight: 500, color: '#FB5EA8' }),
       text({ text: 'Dampingcare', x: 40, y: 560, fontSize: 12, fontWeight: 400, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Saatnya Minum Obat', layerIndex: 2 },
+      { key: 'medicine', label: 'Nama Obat & Dosis', type: 'text', placeholder: 'Paracetamol 500mg', layerIndex: 3 },
+      { key: 'info', label: 'Jumlah & Aturan', type: 'text', placeholder: '2 tablet · Sesudah makan', layerIndex: 4 },
+      { key: 'pagi', label: 'Jam Pagi', type: 'time', layerIndex: 5, prefix: '☀️ Pagi    ' },
+      { key: 'siang', label: 'Jam Siang', type: 'time', layerIndex: 6, prefix: '🌤 Siang   ' },
+      { key: 'sore', label: 'Jam Sore', type: 'time', layerIndex: 7, prefix: '🌇 Sore    ' },
+      { key: 'malam', label: 'Jam Malam', type: 'time', layerIndex: 8, prefix: '🌙 Malam   ' },
+      { key: 'catatan', label: 'Catatan Obat', type: 'text', placeholder: 'Antibiotik · Obat Rutin', layerIndex: 9 },
+    ],
   });
 
   templates.push({
@@ -191,6 +201,17 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: 'Bawa kartu & hasil lab', x: 40, y: 470, fontSize: 13, color: '#FB5EA8' }),
       text({ text: 'Dampingcare', x: 40, y: 560, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Jadwal Kontrol', layerIndex: 2 },
+      { key: 'doctor', label: 'Nama Dokter', type: 'text', placeholder: 'Dr. Andi Wijaya, SpPD', layerIndex: 3 },
+      { key: 'hospital', label: 'Rumah Sakit', type: 'text', placeholder: 'RS Harapan Sehat', layerIndex: 4 },
+      { key: 'poly', label: 'Poliklinik', type: 'text', placeholder: 'Poliklinik Penyakit Dalam', layerIndex: 5 },
+      { key: 'date', label: 'Tanggal', type: 'text', placeholder: 'Selasa, 15 Juli 2026', layerIndex: 6, prefix: '📅 ' },
+      { key: 'time', label: 'Jam', type: 'time', layerIndex: 7, prefix: '⏰ ', suffix: ' WIB' },
+      { key: 'queue', label: 'Nomor Antrian', type: 'text', placeholder: 'B-024', layerIndex: 8, prefix: '🎫 Nomor Antrian: ' },
+      { key: 'location', label: 'Lokasi', type: 'text', placeholder: 'Lantai 3, Ruang 305', layerIndex: 9, prefix: '📍 ' },
+      { key: 'note', label: 'Catatan', type: 'text', placeholder: 'Bawa kartu & hasil lab', layerIndex: 10 },
+    ],
   });
 
   templates.push({
@@ -276,6 +297,15 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: 'Bawa: KTP, BPJS, kartu', x: 40, y: 430, fontSize: 13, align: 'left' }),
       text({ text: 'Dampingcare', x: 40, y: 560, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Medical Check Up', layerIndex: 2 },
+      { key: 'location', label: 'Lokasi', type: 'text', placeholder: 'RS Sehat Lab', layerIndex: 3 },
+      { key: 'date', label: 'Tanggal', type: 'text', placeholder: 'Senin, 14 Juli 2026', layerIndex: 4, prefix: '📅 ' },
+      { key: 'time', label: 'Jam', type: 'time', layerIndex: 5, prefix: '⏰ ', suffix: ' WIB' },
+      { key: 'room', label: 'Ruang', type: 'text', placeholder: 'Lantai 1, Lab MCU', layerIndex: 6, prefix: '📍 ' },
+      { key: 'fast', label: 'Puasa', type: 'text', placeholder: 'Puasa 10 jam', layerIndex: 7, prefix: '⚠️ ' },
+      { key: 'bring', label: 'Bawa Dokumen', type: 'text', placeholder: 'KTP, BPJS, kartu', layerIndex: 8, prefix: 'Bawa: ' },
+    ],
   });
 
   templates.push({
@@ -309,6 +339,13 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: '📍 Klinik Sehat', x: 40, y: 370, fontSize: 14, align: 'left' }),
       text({ text: 'Dampingcare', x: 40, y: 500, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Jadwal Suntik', layerIndex: 2 },
+      { key: 'type', label: 'Jenis Suntikan', type: 'text', placeholder: 'Vaksin Influenza', layerIndex: 3 },
+      { key: 'date', label: 'Tanggal', type: 'text', placeholder: '22 Juli 2026', layerIndex: 4, prefix: '📅 ' },
+      { key: 'time', label: 'Jam', type: 'time', layerIndex: 5, prefix: '⏰ ', suffix: ' WIB' },
+      { key: 'location', label: 'Lokasi', type: 'text', placeholder: 'Klinik Sehat', layerIndex: 6, prefix: '📍 ' },
+    ],
   });
 
   templates.push({
@@ -343,6 +380,14 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: 'Durasi: 60 menit', x: 40, y: 410, fontSize: 14, color: '#FB5EA8' }),
       text({ text: 'Dampingcare', x: 40, y: 500, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Fisioterapi', layerIndex: 2 },
+      { key: 'location', label: 'Lokasi', type: 'text', placeholder: 'Klinik Rehabilitasi', layerIndex: 3 },
+      { key: 'days', label: 'Hari', type: 'text', placeholder: 'Selasa & Kamis', layerIndex: 4, prefix: '📅 ' },
+      { key: 'time', label: 'Jam', type: 'text', placeholder: '15:00 - 16:00', layerIndex: 5, prefix: '⏰ ' },
+      { key: 'room', label: 'Ruang', type: 'text', placeholder: 'Lantai 2, Ruang Fisio', layerIndex: 6, prefix: '📍 ' },
+      { key: 'duration', label: 'Durasi', type: 'text', placeholder: '60 menit', layerIndex: 7, prefix: 'Durasi: ' },
+    ],
   });
 
   // ===== TEKANAN DARAH =====
@@ -362,6 +407,13 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: 'Catatan: ___________', x: 40, y: 440, fontSize: 14, align: 'left' }),
       text({ text: 'Dampingcare', x: 40, y: 560, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Tekanan Darah', layerIndex: 2 },
+      { key: 'target', label: 'Target', type: 'text', placeholder: '120/80 mmHg', layerIndex: 3, prefix: 'Target: ' },
+      { key: 'pagiVal', label: 'Tekanan Pagi', type: 'text', placeholder: '___ / ___ mmHg', layerIndex: 5 },
+      { key: 'malamVal', label: 'Tekanan Malam', type: 'text', placeholder: '___ / ___ mmHg', layerIndex: 7 },
+      { key: 'note', label: 'Catatan', type: 'text', placeholder: '___________', layerIndex: 8, prefix: 'Catatan: ' },
+    ],
   });
 
   // ===== GULA DARAH =====
@@ -381,6 +433,12 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: '___ mg/dL', x: 40, y: 420, fontSize: 18, fontWeight: 700, align: 'left', color: '#FB5EA8' }),
       text({ text: 'Dampingcare', x: 40, y: 560, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Gula Darah', layerIndex: 2 },
+      { key: 'before', label: 'Sebelum Sarapan', type: 'text', placeholder: '___ mg/dL', layerIndex: 4 },
+      { key: 'after', label: 'Sesudah Sarapan', type: 'text', placeholder: '___ mg/dL', layerIndex: 6 },
+      { key: 'night', label: 'Sebelum Tidur', type: 'text', placeholder: '___ mg/dL', layerIndex: 8 },
+    ],
   });
 
   // ===== AIR (Minum Air) =====
@@ -398,6 +456,11 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: 'Progress: 0 / 8', x: 40, y: 390, fontSize: 18, fontWeight: 700, color: '#5EAFFB' }),
       text({ text: 'Dampingcare', x: 40, y: 560, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Target Minum Air', layerIndex: 2 },
+      { key: 'target', label: 'Target', type: 'text', placeholder: '8 Gelas per Hari', layerIndex: 3 },
+      { key: 'progress', label: 'Progress', type: 'text', placeholder: '0 / 8', layerIndex: 6, prefix: 'Progress: ' },
+    ],
   });
 
   templates.push({
@@ -431,6 +494,14 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: '🌙 Makan Malam 19:00', x: 40, y: 390, fontSize: 16, fontWeight: 600, align: 'left' }),
       text({ text: 'Dampingcare', x: 40, y: 560, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Jadwal Makan', layerIndex: 2 },
+      { key: 'sarapan', label: 'Sarapan', type: 'text', placeholder: 'Sarapan  07:00', layerIndex: 3, prefix: '🌅 ' },
+      { key: 'snack1', label: 'Snack Pagi', type: 'text', placeholder: 'Snack    10:00', layerIndex: 4, prefix: '🍪 ' },
+      { key: 'siang', label: 'Makan Siang', type: 'text', placeholder: 'Makan Siang 12:30', layerIndex: 5, prefix: '☀️ ' },
+      { key: 'snack2', label: 'Snack Sore', type: 'text', placeholder: 'Snack    15:30', layerIndex: 6, prefix: '🍪 ' },
+      { key: 'malam', label: 'Makan Malam', type: 'text', placeholder: 'Makan Malam 19:00', layerIndex: 7, prefix: '🌙 ' },
+    ],
   });
 
   // ===== TIDUR =====
@@ -447,6 +518,12 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: 'Target: 8 jam', x: 40, y: 340, fontSize: 18, fontWeight: 700, color: '#9B7BFF' }),
       text({ text: 'Dampingcare', x: 40, y: 500, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Jadwal Tidur', layerIndex: 2 },
+      { key: 'tidur', label: 'Jam Tidur', type: 'time', layerIndex: 3, prefix: '🌙 Tidur: ' },
+      { key: 'bangun', label: 'Jam Bangun', type: 'time', layerIndex: 4, prefix: '⏰ Bangun: ' },
+      { key: 'target', label: 'Target', type: 'text', placeholder: '8 jam', layerIndex: 5, prefix: 'Target: ' },
+    ],
   });
 
   // ===== LANSIA =====
@@ -461,6 +538,9 @@ const makeTemplates = (): TemplateDef[] => {
       checklist(['Minum Obat', 'Sarapan', 'Minum Air', 'Jalan Pagi', 'Vitamin', 'Tidur Siang'], 40, 230),
       text({ text: 'Dampingcare', x: 40, y: 560, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Checklist Lansia', layerIndex: 2 },
+    ],
   });
 
   // ===== ANAK =====
@@ -480,6 +560,15 @@ const makeTemplates = (): TemplateDef[] => {
       text({ text: '💉 Imunisasi 16:00', x: 40, y: 430, fontSize: 16, fontWeight: 600, align: 'left' }),
       text({ text: 'Dampingcare', x: 40, y: 560, fontSize: 12, color: '#9B7BFF' }),
     ]),
+    formFields: [
+      { key: 'title', label: 'Judul', type: 'text', placeholder: 'Jadwal Bayi', layerIndex: 2 },
+      { key: 'susu', label: 'Jadwal Susu', type: 'text', placeholder: 'Susu 06:00', layerIndex: 3, prefix: '🍼 ' },
+      { key: 'mpasi', label: 'MPASI', type: 'text', placeholder: 'MPASI 10:00', layerIndex: 4, prefix: '🥣 ' },
+      { key: 'vitamin', label: 'Vitamin', type: 'text', placeholder: 'Vitamin 12:00', layerIndex: 5, prefix: '💊 ' },
+      { key: 'tidur', label: 'Tidur', type: 'text', placeholder: 'Tidur 13:00', layerIndex: 6, prefix: '😴 ' },
+      { key: 'kontrol', label: 'Kontrol', type: 'text', placeholder: 'Kontrol 15:00', layerIndex: 7, prefix: '🩺 ' },
+      { key: 'imun', label: 'Imunisasi', type: 'text', placeholder: 'Imunisasi 16:00', layerIndex: 8, prefix: '💉 ' },
+    ],
   });
 
   // ===== AKTIVITAS =====
